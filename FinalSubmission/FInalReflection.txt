@@ -1,0 +1,19 @@
+2.  In what ways did the act of specifying the program (in Part 1) shape your mental 
+model of the problem? How did this internal model influence your ability to 
+evaluate, challenge, or refine the code produced by the AI? 
+
+    By creating the outline of my program and writing it down, it helped me to really figure out initially what I was going to need the program to do
+    in order to achieve the purpose I had in mind. The AI helped in some regards, but I mostly preferred doing it without AI, as I seemed to either not
+    understand what it was doing, or kept adding/removing/fixing the functions that it created. The real benefit of the AI is that it gave me a starting
+    point at which I can build upon (or in some cases cull).
+
+4. How did your ability (or inability) to interpret the AI’s generated code influence your 
+confidence in the final system? Based on your experience, why is it essential for 
+developers to understand not just what AI generates, but how and why it works?
+
+    The final code contains AI generated code that saves and loads files. I did not understand what it was doing, and how it was doing it, so I felt unsteady
+    when testing the save and load functions. It works 99.9% of the time, but there were some cases where it just didn't and I couldn't figure out why.
+    This project already took me way too long, and it fell out of scope really quickly, so I just had to say "Good enough" and turn it in before the deadline.
+    Because of this, developers really need to understand how the AI works, and how to limit it so it only generates code where they are expecting.
+    I found the AI very useful, as I already had my hands full with the other functions while not having to worry about the save and load functions, but
+    on the other hand, I wish I understood those functions better so I could get an understanding on why it would rarely fail.

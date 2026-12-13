@@ -1,0 +1,84 @@
+1. Why does it make sense to start writing your program this way? Why do C programs 
+separate declarations (in .h files) from implementations (in .c files)?  What benefits 
+or organization advantages did you notice?
+
+    It makes sense to have your function declarations in a seperate header file (.h) because it makes the program a 
+    lot easier to read. For example, if you have a bunch of functions
+    that do large tasks that require a bunch of code, having a seperate header file can help readability by putting 
+    all function prototypes in an easy to read list to help with function calls later
+
+2. Compare the AI’s helpers.h with the struct and the function list in your README.md. 
+What did the AI change, add or leave out? Which version did you keep and why?
+
+    Since I was so unspecific about setter functions, the AI just assumed what I meant, and created them based on 
+    context clues. If I did this again, I would be more specific.
+    I eventually scrapped the setter functions, as they were redundant, but I ended up keeping the other functions, 
+    while adding more functions as I realized I needed them
+
+3. Explain what your function does, one line or one block at a time.
+
+    I actually wrote a couple of functions myself without AI, so I'll just choose one to explain. My
+    CalculateCost function takes information from the spell struct (which includes an effect struct itself)
+    and uses that information to plug into Morrowind's spell cost formula (which I found on https://en.uesp.net/wiki/Morrowind:Spellmakers)
+    It then uses the tag found in effect.isTarget to decide whether or not to apply a x1.5 multiplier on the magicka cost
+    After it is done with the calculations, it casts the result of the formula to an int and returns it
+
+4. Explain how your menu loop decides when to stop and how your switch statement 
+chooses which function to call.
+
+    The menu (both of them really) displays a list of menu options for the user. Each case corresponds to a choice.
+    Under each case, the relevant function(s) are called based on what the menu option says. When the exit program
+    option is selected, the menu loop looks for the int that exits the program, and the loop ends, freeing the dyanamic array
+    and quitting the program
+
+5. Compare the code that you wrote yourself with the functions that the AI wrote in 
+Step 14. Which code do you understand better, and why?
+
+    My code is infinitely easier to understand, as the AI used functions and some language that I do not understand
+    I don't pretend to know how the save, load and growSpellbook functions work, I just know that they work, and that
+    scares me.
+
+6. Did your code compile without any errors or warnings the first time you compiled it? 
+
+    No, and I ended up creating another set of files named SpellEffects.c and SpellEffects.h, and ended up
+    troubleshooting why they weren't compiling together. The AI eventually helped me by telling me where to put my
+    includes, but that was annoying at first.
+
+7. If not, please copy and paste the errors and warnings here.
+
+    /usr/bin/ld: helpers.c:(.text+0xa8e): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xab8): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xb16): undefined reference to `effectCount'
+    /usr/bin/ld: helpers.c:(.text+0xb72): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xbaa): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xbcf): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xbf5): undefined reference to `effectCount'
+    /usr/bin/ld: helpers.c:(.text+0xc3a): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xc64): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0xcbf): undefined reference to `effectCount'
+    /usr/bin/ld: /tmp/ccisfzTR.o: in function `loadSpellbook':
+    helpers.c:(.text+0x175f): undefined reference to `effects'
+    /usr/bin/ld: /tmp/ccisfzTR.o: in function `FindEffect':
+    helpers.c:(.text+0x1b0c): undefined reference to `effects'
+    /usr/bin/ld: helpers.c:(.text+0x1b35): undefined reference to `effectCount'
+    /usr/bin/ld: warning: creating DT_TEXTREL in a PIE
+    collect2: error: ld returned 1 exit status
+    ....
+
+8. What are main.o and helpers.o? Why can you not run main.o by itself? What job 
+does the second gcc command do? 
+
+    You can't run a program by itself if it depends on functions or other definitions that are defined in another program.
+    By putting both files (or in my case all 3) in the same command while compiling, it combines them into one
+    excecutable file that runs your program.
+
+9. Which of your six test cases failed the first time, if any? Explain the logical error that 
+caused one failure and explain the solution.
+
+    I had trouble with growing the dynamic array, and the program would crash when spellCount exceeded the bounds of the array.
+    It turns out that I was mistaking spellIndex with spellCount in some lines of code, leading to the realloc to never occur.
+    It was simple as replacing instances of spellIndex with spellCount to fix the problem.
+
+
+
+

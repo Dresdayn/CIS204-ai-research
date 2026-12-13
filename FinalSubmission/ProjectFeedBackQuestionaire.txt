@@ -1,0 +1,22 @@
+1. How clearly were the project instructions and expectations explained?  2
+
+    This is what I found to be the part of the project that needs most improvement. The pdf file that contained the instructions
+    was in a bad layout. By the time I really got deep into my project, I found out I skipped some steps too late, because
+    the pdf was way too step-by-step. I would complete what I thought was one section, when I really skipped over like 2 - 3.
+    I wasn't about to rollback on all the progress I made, so I just said screw it and continued my project.
+    There was also not nearly enough time to work on this project. I would have preferred if at least part one was
+    due 2 - 3 weeks before part 2 was due to allow for time to revise. Because of this tight deadline, I had to just get started on part 2
+    before part 1 was accepted. It also seems that the PDF was from another school year, so some of the information was outdated.
+    I also ended up doing all these questions in these text files, because when questions showed up in the PDF, it doesn't say until
+    the very end of the file that questions should be submitted in the PDF document. I was already running low on time, so I just
+    continued writing my answers in these text files anyway.
+
+2. How much did this project help you understand functions, structs and pointers? 6
+3. How effectively did AI support your learning without replacing your own reasoning? 8
+4. How appropriate was the difficulty level for your skill level? 9
+5. How helpful was the structured workflow (spec → header → helpers → main)? 10
+6. How confident are you in your ability to understand and explain your final program? 9
+7. How useful was the debugging process for improving your skills? 10
+8. How well did this project encourage your own thinking with AI assistance? 10
+9. How enjoyable was the overall experience of designing and building this project? 8
+10. How valuable was this project for your development as a programmer? 10
